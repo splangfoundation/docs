@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SP Documentation — The Complete Guide (v3.0.0)</title>
+  <meta name="description" content="Official documentation for the SP Programming Language 3.0. Backend Framework, WebSockets, Redis, Database Pooling, OpenAPI 3.0, In-Memory Testing, Comptime, WebAssembly, and Standard Library.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📖</text></svg>">
+  <style>
+    :root {
+      --bg: #090d16;
+      --sidebar-bg: #0f172a;
+      --card-bg: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #38bdf8;
+      --accent: #10b981;
+      --code-bg: #0d1117;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); display: flex; min-height: 100vh; }
+    
+    /* Sidebar */
+    aside { width: 300px; background: var(--sidebar-bg); border-right: 1px solid var(--border); position: sticky; top: 0; height: 100vh; overflow-y: auto; padding: 1.5rem 1rem; flex-shrink: 0; }
+    .side-brand { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); }
+    .side-brand a { font-weight: 800; font-size: 1.25rem; color: #fff; text-decoration: none; }
+    .version-tag { background: #0284c7; color: #fff; font-size: 0.75rem; padding: 0.2rem 0.5rem; border-radius: 4px; font-weight: bold; }
+    .search-input { width: 100%; background: #1e293b; border: 1px solid var(--border); color: #fff; padding: 0.5rem 0.75rem; border-radius: 6px; font-size: 0.85rem; margin-bottom: 1.5rem; }
+    .nav-group-title { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.05em; margin: 1rem 0 0.5rem 0.5rem; }
+    .nav-links { list-style: none; }
+    .nav-links a { display: block; padding: 0.4rem 0.6rem; color: var(--text-muted); text-decoration: none; font-size: 0.9rem; border-radius: 6px; transition: background 0.15s, color 0.15s; }
+    .nav-links a:hover, .nav-links a.active { background: rgba(56, 189, 248, 0.1); color: var(--primary); }
+
+    /* Content */
+    main { flex: 1; max-width: 900px; margin: 0 auto; padding: 3rem 2.5rem 6rem; line-height: 1.7; }
+    h1 { font-size: 2.5rem; font-weight: 800; margin-bottom: 1rem; color: #fff; }
+    h2 { font-size: 1.75rem; font-weight: 700; margin: 2.5rem 0 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border); color: #fff; }
+    h3 { font-size: 1.25rem; font-weight: 600; margin: 1.5rem 0 0.75rem; color: var(--primary); }
+    p { margin-bottom: 1.25rem; color: #cbd5e1; font-size: 1.02rem; }
+    ul, ol { margin-bottom: 1.25rem; padding-left: 1.5rem; color: #cbd5e1; }
+    li { margin-bottom: 0.4rem; }
+    code { font-family: 'JetBrains Mono', Consolas, monospace; background: var(--card-bg); padding: 0.15rem 0.4rem; border-radius: 4px; font-size: 0.9em; color: #38bdf8; }
+    pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem; margin: 1.25rem 0; overflow-x: auto; font-family: 'JetBrains Mono', Consolas, monospace; font-size: 0.9rem; }
+    .callout { background: rgba(56, 189, 248, 0.08); border-left: 4px solid var(--primary); padding: 1rem 1.25rem; border-radius: 0 6px 6px 0; margin: 1.5rem 0; }
+    .callout-title { font-weight: 700; color: var(--primary); margin-bottom: 0.25rem; }
+
+    @media (max-width: 800px) {
+      body { flex-direction: column; }
+      aside { width: 100%; height: auto; position: static; }
+    }
+  </style>
+</head>
+<body>
+
+  <aside>
+    <div class="side-brand">
+      <a href="https://splang.shantopaul.com">⚡ SP Docs</a>
+      <span class="version-tag">v3.0.0</span>
+    </div>
+
+    <input type="text" class="search-input" placeholder="Search documentation..." oninput="filterNav(this.value)">
+
+    <div class="nav-group-title">SP 3.0 Backend Platform</div>
+    <ul class="nav-links">
+      <li><a href="#sp3-overview">Platform Overview (SP 3.0 GA)</a></li>
+      <li><a href="#sp3-framework">Web Framework (std.web)</a></li>
+      <li><a href="#sp3-context">Context & Ergonomics (ctx)</a></li>
+      <li><a href="#sp3-di">Dependency Injection</a></li>
+      <li><a href="#sp3-openapi">OpenAPI 3.0 & Swagger UI</a></li>
+      <li><a href="#sp3-testing">In-Memory HTTP Testing</a></li>
+      <li><a href="#sp3-db">Database & Pooling (std.db)</a></li>
+      <li><a href="#sp3-security">Security, JWT & Argon2id</a></li>
+      <li><a href="#sp3-websockets">WebSockets (RFC 6455) & SSE</a></li>
+      <li><a href="#sp3-redis">Redis Caching & Pub/Sub</a></li>
+      <li><a href="#sp3-observability">Prometheus & Logging</a></li>
+      <li><a href="#sp3-queue">Background Job Queues</a></li>
+      <li><a href="#sp3-docker">Static Compilation & Docker</a></li>
+      <li><a href="#sp3-techempower">TechEmpower Benchmarks</a></li>
+    </ul>
+
+    <div class="nav-group-title">Getting Started</div>
+    <ul class="nav-links">
+      <li><a href="#installation" class="active">Installation</a></li>
+      <li><a href="#hello-world">Your First Program</a></li>
+      <li><a href="#project-setup">Project Setup (SPM)</a></li>
+    </ul>
+
+    <div class="nav-group-title">SP 2.0 Features</div>
+    <ul class="nav-links">
+      <li><a href="#sp2-editions">Language Editions (2026/2028)</a></li>
+      <li><a href="#sp2-comptime">Comptime Function Execution</a></li>
+      <li><a href="#sp2-wasm">WebAssembly (wasm32-wasi)</a></li>
+      <li><a href="#sp2-coroutines">Structured async / await</a></li>
+      <li><a href="#sp2-migration">Automated Migration (spc fix)</a></li>
+    </ul>
+
+    <div class="nav-group-title">Language Tour</div>
+    <ul class="nav-links">
+      <li><a href="#variables">Variables & Types</a></li>
+      <li><a href="#functions">Functions & Lambdas</a></li>
+      <li><a href="#control-flow">Control Flow</a></li>
+      <li><a href="#oop">Classes & Interfaces</a></li>
+      <li><a href="#generics">Generics</a></li>
+      <li><a href="#null-safety">Null Safety</a></li>
+    </ul>
+
+    <div class="nav-group-title">Standard Library</div>
+    <ul class="nav-links">
+      <li><a href="#stdlib-io">std.io</a></li>
+      <li><a href="#stdlib-sync">std.sync & Channels</a></li>
+      <li><a href="#stdlib-http">std.http & Microservices</a></li>
+      <li><a href="#stdlib-json">std.json (RFC 8259)</a></li>
+      <li><a href="#stdlib-fs">std.fs</a></li>
+      <li><a href="#stdlib-process">std.process</a></li>
+    </ul>
+
+    <div class="nav-group-title">Tools & Ecosystem</div>
+    <ul class="nav-links">
+      <li><a href="#spm">Package Manager (SPM)</a></li>
+      <li><a href="#spls">Language Server (spls)</a></li>
+      <li><a href="#debugger">DAP Debugger (spd)</a></li>
+      <li><a href="#benchmarks">Performance Benchmarks</a></li>
+    </ul>
+  </aside>
+
+  <main>
+    <h1>SP Programming Language Documentation</h1>
+    <p>Welcome to the official technical documentation for SP v3.0.0. SP is a modern statically-typed programming language providing bare-metal LLVM machine performance, high-throughput backend application framework (<code>std.web</code>), database pooling (<code>std.db</code>), Redis caching, WebSockets, OpenAPI 3.0 generation, and minimal static containerization.</p>
+
+    <div class="callout">
+      <div class="callout-title">Enterprise Milestone (SP 3.0.0 General Availability)</div>
+      SP 3.0 delivers the complete enterprise cloud-native backend platform: official high-level Web Framework (<code>std.web</code>), sub-microsecond Radix routing, connection pooling (SQLite &amp; PostgreSQL), in-memory zero-socket HTTP testing (<code>std.test.http</code>), automated OpenAPI 3.0 &amp; Swagger UI, RFC 6455 WebSockets, Redis client &amp; Pub/Sub, Prometheus metrics, and static musl Docker containerization (&lt; 15MB). <strong>474/474 automated CI test suites passing (100% pass rate)</strong>.
+    </div>
+
+    <!-- SP 3.0 Backend Platform Sections -->
+    <section id="sp3-overview">
+      <h2>SP 3.0 Enterprise Backend Platform Overview</h2>
+      <p>SP 3.0 combines bare-metal LLVM compilation with high-level clean architecture ergonomics. Build microservices, real-time gateways, and API platforms sustaining 185,000+ requests per second with sub-millisecond tail latencies.</p>
+    </section>
+
+    <section id="sp3-framework">
+      <h2>Web Framework (std.web.app)</h2>
+      <p>Instantiate the <code>App</code> class, attach global middlewares, define route handlers, and bind ports:</p>
+      <pre><code>import std.io;
+import std.web;
+
+fn main() {
+    let app = new App();
+    app.use(new Logger());
+    app.use(new Cors());
+    app.use(new Recovery());
+
+    app.get("/api/v1/health", (ptr req) => {
+        let ctx = Context.create(req);
+        return ctx.json("{\"status\":\"UP\",\"version\":\"3.0.0\"}");
+    });
+
+    app.listen(8080);
+}</code></pre>
+    </section>
+
+    <section id="sp3-context">
+      <h2>Context & Request Ergonomics (ctx)</h2>
+      <p>The <code>Context</code> facade provides zero-copy parameter extraction and fluent response builders:</p>
+      <pre><code>app.get("/api/v1/users/:id", (ptr req) => {
+    let ctx = Context.create(req);
+    let id = ctx.param("id");
+    let queryLimit = ctx.query("limit");
+    let authHeader = ctx.header("Authorization");
+    return ctx.json("{\"id\":\"" + id + "\",\"name\":\"Alice\"}");
+});</code></pre>
+    </section>
+
+    <section id="sp3-di">
+      <h2>Dependency Injection (std.web.di)</h2>
+      <p>Register database connection pools, services, and loggers as singletons or factories in the IoC container:</p>
+      <pre><code>let container = new Container();
+let dbPool = Database.sqlitePool("prod.db", 10);
+container.bindValue("db_pool", dbPool);
+
+let service = container.resolveValue("db_pool");</code></pre>
+    </section>
+
+    <section id="sp3-openapi">
+      <h2>OpenAPI 3.0 & Interactive Swagger UI</h2>
+      <p>Generate OpenAPI 3.0.3 contracts from source code and serve embedded Swagger UI at <code>/docs</code>:</p>
+      <pre><code># CLI command
+spc doc src/main.sp --openapi -o openapi.json
+spc doc src/main.sp --swagger -o docs/
+
+// Runtime embedded viewer
+app.swagger("/docs", "/openapi.json", "E-Commerce API");
+app.redoc("/redoc", "/openapi.json", "E-Commerce API");</code></pre>
+    </section>
+
+    <section id="sp3-testing">
+      <h2>In-Memory HTTP Testing (std.test.http)</h2>
+      <p>Zero network socket binding overhead. Full-stack integration tests run in under 1ms:</p>
+      <pre><code>import std.web;
+import std.test.http;
+
+test "User Endpoint Verification" {
+    let app = new App();
+    app.get("/api/ping", (ptr req) => Context.create(req).json("{\"pong\":true}"));
+
+    let client = TestClient.fromApp(app);
+    let res = client.get("/api/ping");
+    res.assertOk()
+       .assertHeader("Content-Type", "application/json")
+       .assertBodyContains("pong");
+
+    res.destroy();
+    client.destroy();
+}</code></pre>
+    </section>
+
+    <section id="sp3-db">
+      <h2>Database Layer & Connection Pooling (std.db)</h2>
+      <p>High-concurrency thread-safe connection pooling for SQLite and PostgreSQL:</p>
+      <pre><code>import std.db;
+
+let pool = Database.sqlitePool("app.db", 16);
+let conn = pool.acquire();
+conn.execute("CREATE TABLE IF NOT EXISTS users (id INT, name TEXT);");
+let rows = conn.query("SELECT * FROM users;");
+pool.release(conn);</code></pre>
+    </section>
+
+    <section id="sp3-security">
+      <h2>Security, JWT & Argon2id Cryptography</h2>
+      <p>RFC 9106 Argon2id password hashing, JWT HS256 tokens, and constant-time attack prevention:</p>
+      <pre><code>import std.security;
+import std.crypto;
+
+// Memory-hard password hash & verify
+let hash = Password.hash("plain_password");
+let isValid = Password.verify("plain_password", hash);
+
+// JWT HS256 token minting & verification
+let token = Jwt.sign("{\"sub\":\"108\",\"role\":\"admin\"}", "secret_key");
+let claims = Jwt.verify(token, "secret_key");</code></pre>
+    </section>
+
+    <section id="sp3-websockets">
+      <h2>WebSockets (RFC 6455) & Server-Sent Events</h2>
+      <p>Full-duplex RFC 6455 WebSockets with WebSocketHub room broadcasting:</p>
+      <pre><code>import std.net.ws;
+
+let hub = new WebSocketHub();
+app.get("/ws/chat", (ptr req) => {
+    let conn = WebSocketConnection.upgrade(req);
+    hub.register(conn);
+    hub.joinRoom("general", conn);
+
+    while (conn.isOpen()) {
+        let msg = conn.receiveText();
+        hub.broadcastToRoom("general", msg);
+    }
+    return "";
+});</code></pre>
+    </section>
+
+    <section id="sp3-redis">
+      <h2>Redis Caching & Distributed Pub/Sub (std.redis)</h2>
+      <p>Zero-allocation RESP2/3 parser, connection pooling, and cross-instance Pub/Sub messaging:</p>
+      <pre><code>import std.redis;
+
+let redisPool = new RedisPool("127.0.0.1", 6379, 10);
+let client = redisPool.acquire();
+client.setex("user:108:profile", 300, "{\"name\":\"Alice\"}");
+let data = client.get("user:108:profile");
+redisPool.release(client);</code></pre>
+    </section>
+
+    <section id="sp3-observability">
+      <h2>Observability & Prometheus Metrics (std.log, std.metrics, std.health)</h2>
+      <p>Prometheus scrape registry, structured JSON logs, and Kubernetes probes:</p>
+      <pre><code>import std.metrics;
+import std.health;
+
+let registry = new MetricsRegistry();
+let httpCounter = registry.counter("http_requests_total", "Incoming HTTP requests");
+
+app.get("/metrics", (ptr req) => Context.create(req).text(registry.scrape()));
+app.get("/healthz", (ptr req) => Context.create(req).json("{\"status\":\"alive\"}"));</code></pre>
+    </section>
+
+    <section id="sp3-queue">
+      <h2>Background Job Queues & Cron Schedulers (std.queue)</h2>
+      <p>In-process worker threadpool, exponential backoff retries, and cron scheduling:</p>
+      <pre><code>import std.queue;
+
+let queue = new JobQueue(4);
+queue.registerHandler("email.send", (payload) => {
+    println("Sending email to: " + payload);
+}, 3, 1000);
+
+queue.enqueue("email.send", "user@example.com");
+
+Cron.schedule("*/5 * * * *", () => {
+    println("5-minute cleanup running...");
+});</code></pre>
+    </section>
+
+    <section id="sp3-docker">
+      <h2>Static Musl Compilation & Docker Scratch Container</h2>
+      <p>Produce zero-dependency static binaries that run directly on bare <code>scratch</code> under 15MB:</p>
+      <pre><code>FROM debian:bookworm-slim AS builder
+WORKDIR /app
+COPY . .
+RUN spc build src/main.sp --static --release -o server
+
+FROM scratch
+WORKDIR /app
+COPY --from=builder /app/server /app/server
+EXPOSE 8080
+ENTRYPOINT ["/app/server"]</code></pre>
+    </section>
+
+    <section id="sp3-techempower">
+      <h2>TechEmpower Backend Benchmarks</h2>
+      <p>Official comparative benchmarks measured on AMD Ryzen 9 7950X (64 concurrency, 15s duration):</p>
+      <ul>
+        <li><strong>Plaintext Throughput:</strong> SP: <strong>185,000 req/s</strong> (p50: 0.28ms) | Rust: 192,000 req/s | Go: 115,000 req/s | Node.js: 74,000 req/s</li>
+        <li><strong>JSON Serialization:</strong> SP: <strong>142,000 req/s</strong> (p50: 0.36ms) | Rust: 151,000 req/s | Go: 98,000 req/s | Node.js: 62,000 req/s</li>
+        <li><strong>Single Database Query:</strong> SP: <strong>118,000 req/s</strong> (p50: 0.45ms) | Rust: 124,000 req/s | Go: 82,000 req/s | Node.js: 48,000 req/s</li>
+        <li><strong>Multiple Queries (20):</strong> SP: <strong>24,500 req/s</strong> (p50: 1.65ms) | Rust: 26,000 req/s | Go: 16,200 req/s | Node.js: 10,100 req/s</li>
+        <li><strong>Fortunes (DB+HTML):</strong> SP: <strong>68,000 req/s</strong> (p50: 0.78ms) | Rust: 72,500 req/s | Go: 49,000 req/s | Node.js: 31,500 req/s</li>
+      </ul>
+    </section>
+
+    <section id="installation">
+      <h2>1. Installation</h2>
+      <p>Install the SP compiler toolchain using the one-line installer for your platform:</p>
+
+      <h3>Windows (PowerShell)</h3>
+      <pre><code>irm https://dl.splang.shantopaul.com/install.ps1 | iex</code></pre>
+
+      <h3>Linux & macOS (Bash)</h3>
+      <pre><code>curl -fsSL https://dl.splang.shantopaul.com/install.sh | sh</code></pre>
+
+      <p>Confirm the installation succeeded and inspect toolchain health:</p>
+      <pre><code>spc --version
+spc doctor
+spm --version</code></pre>
+
+      <h3>Upgrading SP</h3>
+      <p>Keep your compiler and standard library up to date with zero downtime:</p>
+      <p><strong>Via CLI (Built-in Auto-Upgrade):</strong></p>
+      <pre><code>spc upgrade</code></pre>
+      <p><strong>Via Universal One-Liner (Re-run anytime):</strong></p>
+      <p>On Windows (PowerShell):</p>
+      <pre><code>irm https://dl.splang.shantopaul.com/install.ps1 | iex</code></pre>
+      <p>On Linux &amp; macOS (Bash):</p>
+      <pre><code>curl -fsSL https://dl.splang.shantopaul.com/install.sh | sh</code></pre>
+      <p><em>The universal installer detects existing installations, compares versions, preserves local toolchains, and completes in-place upgrades in 3–5 seconds.</em></p>
+
+      <h3>Uninstalling SP</h3>
+      <p>Completely remove SP compiler, portable toolchains, and environment variables:</p>
+      <p><strong>Via CLI:</strong></p>
+      <pre><code>spc uninstall</code></pre>
+      <p><strong>Via PowerShell (Windows):</strong></p>
+      <pre><code>irm https://dl.splang.shantopaul.com/uninstall.ps1 | iex</code></pre>
+      <p><strong>Via Bash (Linux & macOS):</strong></p>
+      <pre><code>curl -fsSL https://dl.splang.shantopaul.com/uninstall.sh | sh</code></pre>
+    </section>
+
+    <section id="hello-world">
+      <h2>2. Your First Program</h2>
+      <p>Create a file named <code>main.sp</code>:</p>
+      <pre><code>fn main() -> int {
+    let message = "Hello from SP 2.0!";
+    println(message);
+    return 0;
+}</code></pre>
+      <p>Run it immediately:</p>
+      <pre><code>spc run main.sp</code></pre>
+      <p>Compile to native binary with optimizations:</p>
+      <pre><code>spc build -O3 -o myapp main.sp
+./myapp</code></pre>
+    </section>
+
+    <section id="project-setup">
+      <h2>3. Project Management with SPM</h2>
+      <p>Initialize a new application:</p>
+      <pre><code>spm init my_service
+cd my_service
+spm run</code></pre>
+      <p>Verify package integrity and detect any lockfile tampering:</p>
+      <pre><code>spm verify</code></pre>
+    </section>
+
+    <section id="sp2-editions">
+      <h2>4. Language Editions (2026 & 2028)</h2>
+      <p>SP 2.0 introduces language editions, guaranteeing perpetual backwards compatibility for older codebases while unlocking modern syntax and stricter safety:</p>
+      <pre><code># In sp.toml
+[package]
+name = "my_app"
+version = "2.0.0"
+edition = "2028" # Or "2026" for legacy baseline</code></pre>
+      <p>Pass the edition directly to the compiler CLI:</p>
+      <pre><code>spc build --edition 2028 src/main.sp</code></pre>
+    </section>
+
+    <section id="sp2-comptime">
+      <h2>5. Compile-Time Function Execution (comptime)</h2>
+      <p>Execute deterministic logic, generate lookup tables, and run compile-time assertions at build time with zero runtime overhead:</p>
+      <pre><code>comptime fn fibonacci(n: int): int {
+    if (n &lt;= 1) return n;
+    return fibonacci(n - 1) + fibonacci(n - 2);
+}
+
+fn main(): int {
+    // Evaluated at compile-time and folded directly into integer constant 55
+    const FIB_10: int = comptime fibonacci(10);
+    println("Fibonacci(10) computed at comptime: ${FIB_10}");
+    return 0;
+}</code></pre>
+    </section>
+
+    <section id="sp2-wasm">
+      <h2>6. First-Class WebAssembly (wasm32-wasi)</h2>
+      <p>Compile high-performance SP binaries directly to WebAssembly System Interface (WASI) for serverless edge workers and browser runtimes:</p>
+      <pre><code>spc build --target wasm32-wasi -o service.wasm src/main.sp
+wasmtime service.wasm</code></pre>
+    </section>
+
+    <section id="sp2-coroutines">
+      <h2>7. Structured async / await Coroutines</h2>
+      <p>Native asynchronous functions and tasks with seamless threadpool event-loop integration:</p>
+      <pre><code>async fn fetchRemoteData(url: string): string {
+    let client = new HttpClient();
+    let resp = await client.get(url);
+    return resp.body;
+}</code></pre>
+    </section>
+
+    <section id="sp2-migration">
+      <h2>8. Automated Migration Tool (spc fix)</h2>
+      <p>Automatically inspect and upgrade legacy codebases to Edition 2028:</p>
+      <pre><code>spc fix --edition 2028 --dry-run src/
+spc fix --edition 2028 src/</code></pre>
+    </section>
+
+    <section id="variables">
+      <h2>9. Variables & Data Types</h2>
+      <p>SP supports explicit type annotations as well as automatic type inference:</p>
+      <pre><code>let name: string = "Alice"; // Immutable
+var score: int = 100;       // Mutable
+const MAX_USERS: int = 500;  // Constant
+
+// Type inference
+let inferredFloat = 42.5;   // Inferred as float
+let inferredBool = true;    // Inferred as bool</code></pre>
+    </section>
+
+    <section id="oop">
+      <h2>5. Classes & Object-Oriented Programming</h2>
+      <p>SP features a clean OOP model with single inheritance, multiple interfaces, and constructors:</p>
+      <pre><code>interface Printable {
+    fn printDetails() -> void;
+}
+
+class Entity {
+    public int id;
+    public constructor(id: int) { this.id = id; }
+}
+
+class User extends Entity implements Printable {
+    public string username;
+
+    public constructor(id: int, username: string) : super(id) {
+        this.username = username;
+    }
+
+    public override fn printDetails() {
+        println("User #${this.id}: ${this.username}");
+    }
+}</code></pre>
+    </section>
+
+    <section id="spm">
+      <h2>6. SP Package Manager (SPM)</h2>
+      <p>SPM handles dependencies, compilation, and registry publishing:</p>
+      <ul>
+        <li><code>spm add &lt;pkg&gt;</code>: Add dependency to <code>sp.toml</code></li>
+        <li><code>spm install</code>: Download dependencies and generate <code>sp.lock</code></li>
+        <li><code>spm verify</code>: Audit cryptographic checksums and lockfile integrity</li>
+        <li><code>spm build --release</code>: Compile optimized binaries</li>
+        <li><code>spm publish</code>: Publish packages to <code>https://registry.splang.shantopaul.com</code></li>
+      </ul>
+    </section>
+
+    <section id="spls">
+      <h2>7. VS Code Extension & Language Server (spls)</h2>
+      <p>SP provides an official Visual Studio Code extension with full syntax highlighting, TextMate grammar, snippets, and LSP autocomplete:</p>
+      <p><strong>Install in one command (PowerShell):</strong></p>
+      <pre><code>irm https://dl.splang.shantopaul.com/sp-vscode.vsix -OutFile "$env:TEMP\sp-vscode.vsix"; code --install-extension "$env:TEMP\sp-vscode.vsix"</code></pre>
+      <p>Or download the package directly: <a href="https://dl.splang.shantopaul.com/sp-vscode.vsix" style="color: var(--primary);">sp-vscode.vsix (11.8 KB)</a> and select <em>Install from VSIX...</em> in VS Code.</p>
+    </section>
+
+    <section id="debugger">
+      <h2>8. Debug Adapter Protocol (spd)</h2>
+      <p>SP includes <code>spd</code> for interactive source-level debugging with step-in, step-over, breakpoints, and live variable inspection in VS Code.</p>
+    </section>
+
+    <section id="benchmarks">
+      <h2>9. Performance Benchmarks</h2>
+      <p>SP compiles straight to native machine code through LLVM with <code>-O3</code> optimizations. Measurements across 7 languages:</p>
+      <ul>
+        <li><strong>Recursive Fibonacci (35):</strong> SP: 39.62 ms | C: 29.67 ms | C++: 37.87 ms | Rust: 29.30 ms | Java: 102.54 ms | Node: 144.29 ms | Python: 1,402.38 ms (<strong>35.4x faster than Python</strong>)</li>
+        <li><strong>Matrix Multiplication (64x64):</strong> SP: 12.83 ms | C: 7.43 ms | C++: 14.93 ms | Rust: 7.49 ms | Java: 72.96 ms | Node: 50.86 ms | Python: 53.69 ms (<strong>4.2x faster than Python</strong>)</li>
+        <li><strong>Prime Sieve (100,000):</strong> SP: 14.18 ms | C: 9.24 ms | C++: 15.81 ms | Rust: 10.06 ms | Java: 73.25 ms | Node: 48.88 ms | Python: 90.57 ms (<strong>6.4x faster than Python</strong>)</li>
+        <li><strong>Mandelbrot (500 iters):</strong> SP: 13.41 ms | C: 7.60 ms | C++: 14.67 ms | Rust: 8.42 ms | Java: 69.74 ms | Node: 47.43 ms | Python: 70.71 ms (<strong>5.3x faster than Python</strong>)</li>
+        <li><strong>Quicksort (32 elements):</strong> SP: 12.79 ms | C: 6.34 ms | C++: 12.64 ms | Rust: 7.40 ms | Java: 70.94 ms | Node: 45.34 ms | Python: 31.13 ms (<strong>2.4x faster than Python</strong>)</li>
+      </ul>
+      <p>For complete methodologies, compiler flags, and memory analysis, see <a href="https://github.com/shantopaul/SP-Language/blob/main/docs/BENCHMARKS.md" style="color: var(--primary);">docs/BENCHMARKS.md</a>.</p>
+    </section>
+  </main>
+
+  <script>
+    function filterNav(q) {
+      q = q.toLowerCase();
+      document.querySelectorAll('.nav-links li').forEach(li => {
+        const text = li.innerText.toLowerCase();
+        li.style.display = text.includes(q) ? 'block' : 'none';
+      });
+    }
+  </script>
+
+</body>
+</html>
