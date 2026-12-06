@@ -12,7 +12,7 @@ export const DocsFooter: React.FC = () => {
       <div className="flex items-center gap-4">
         <ThemeToggle variant="segmented" />
         <a
-          href="https://github.com/shantopaul/SP-Language/tree/main/splang-docs"
+          href="https://github.com/splangfoundation/splang/tree/main/splang-docs"
           target="_blank"
           rel="noopener noreferrer"
           className="flex items-center gap-1.5 text-slate-500 dark:text-slate-400 hover:text-[#0057FF] dark:hover:text-[#00D1FF] transition-colors"

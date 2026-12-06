@@ -119,7 +119,7 @@ export const Header: React.FC<HeaderProps> = ({ onToggleSidebar }) => {
             <ThemeToggle variant="button" className="sm:hidden" />
 
             <a
-              href="https://github.com/shantopaul/SP-Language"
+              href="https://github.com/splangfoundation/splang"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-[#0A1F44] bg-white dark:bg-[#081735] text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white hover:border-[#0057FF]/50 transition-all shadow-sm"
