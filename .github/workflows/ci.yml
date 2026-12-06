@@ -19,7 +19,7 @@ jobs:
           node-version: 20
       - name: Install dependencies
         run: npm ci
-      - name: Lint
-        run: npm run lint
+      - name: TypeScript typecheck
+        run: npx tsc --noEmit
       - name: Build Next.js docs site
         run: npm run build
