@@ -18,4 +18,3 @@ npm run dev
 ## Links
 
 - Core toolchain: https://github.com/splangfoundation/splang
-- Original monorepo history: https://github.com/shantopaul/SP-Language
